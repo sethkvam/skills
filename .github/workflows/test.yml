@@ -1,0 +1,14 @@
+name: test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  git-ship:
+    runs-on: macos-latest # zsh is preinstalled
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the git-ship tests
+        run: zsh skills/git-ship/tests/test-git-ship.zsh
